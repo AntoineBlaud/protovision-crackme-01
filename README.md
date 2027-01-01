@@ -33,10 +33,11 @@ printed on success, in `PV{...}` form.
 ## What's actually being tested
 
 The binary you have went through Protect's current pipeline, applied to the
-whole program: the key check and many other functions (CRT included) run as
-bytecode inside private interpreters baked into the `.exe`, with anti-tampering
-and anti-analysis checks wired at the real entry point. Nothing else is
-documented here: figuring out what you are up against is part of the challenge.
+key functions only: the key check and its cryptographic internals (Feistel
+network, S-box, decode, rotation) run as bytecode inside private interpreters
+baked into the `.exe`, with anti-tampering and anti-analysis checks. The rest
+of the program (CRT, I/O) stays native. Nothing else is documented here:
+figuring out what you are up against is part of the challenge.
 
 ## Reporting a break
 
